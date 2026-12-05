@@ -13,6 +13,7 @@ import "@fontsource/inter/latin-700.css";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Snowfall } from "@/components/Snowfall";
 import { clerkEnabled } from "@/lib/session";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RootLayout({
   const page = (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
+        <Snowfall />
         <a className="skip-link" href="#content">
           Skip to content
         </a>

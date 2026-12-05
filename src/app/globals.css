@@ -156,7 +156,129 @@ main {
 /* ---------- Header ---------- */
 
 .site-header {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
+}
+
+#content,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Falling snow ---------- */
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 108vh, 0);
+  }
+}
+
+/* ---------- Christmas lights ---------- */
+
+.light-string {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 4.5vw, 46px);
+  height: 20px;
+  margin-top: 8px;
+  padding: 0 16px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.light-string::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 77, 53, 0.32) 8%,
+    rgba(30, 77, 53, 0.32) 92%,
+    transparent
+  );
+}
+
+.light-string__bulb {
+  position: relative;
+  width: 9px;
+  height: 13px;
+  margin-top: 2px;
+  border-radius: 45% 45% 50% 50%;
+  animation: light-twinkle 3.2s ease-in-out infinite;
+}
+
+.light-string__bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 2px;
+  height: 4px;
+  transform: translateX(-50%);
+  background: rgba(30, 77, 53, 0.4);
+}
+
+.light-string__bulb[data-color="red"] {
+  --glow: 163, 35, 43;
+  background: #a3232b;
+}
+
+.light-string__bulb[data-color="gold"] {
+  --glow: 217, 164, 65;
+  background: #d9a441;
+}
+
+.light-string__bulb[data-color="green"] {
+  --glow: 47, 107, 74;
+  background: #2f6b4a;
+}
+
+.light-string__bulb[data-color="ivory"] {
+  --glow: 243, 230, 200;
+  background: #f3e6c8;
+}
+
+@keyframes light-twinkle {
+  0%,
+  100% {
+    opacity: 0.6;
+    box-shadow: 0 0 4px 1px rgba(var(--glow), 0.25);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px 3px rgba(var(--glow), 0.55);
+  }
 }
 
 .site-header__inner {
@@ -1950,6 +2072,10 @@ button.ornament[aria-pressed="true"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

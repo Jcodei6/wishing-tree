@@ -5,6 +5,7 @@ import { firstName } from "@/lib/format";
 import { clerkEnabled, getSessionUser } from "@/lib/session";
 import { HeaderSignInLink } from "./HeaderSignInLink";
 import { TreeGlyph } from "./Icons";
+import { LightString } from "./LightString";
 import { NavMenu } from "./NavMenu";
 
 export async function SiteHeader() {
@@ -12,6 +13,7 @@ export async function SiteHeader() {
 
   return (
     <header className="site-header">
+      <LightString />
       <div className="site-header__inner">
         <Link href="/" className="brand">
           <TreeGlyph className="brand__mark" />
