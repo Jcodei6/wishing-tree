@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { SignInButton } from "@clerk/nextjs";
-import { GoogleIcon } from "@/components/Icons";
 import { signInAsGuest } from "@/lib/auth-actions";
 import {
   clerkEnabled,
@@ -44,8 +43,7 @@ export default async function LoginPage({
               withSignUp
             >
               <button className="btn btn-google" type="button">
-                <GoogleIcon className="btn__icon" />
-                Continue with Google
+                Sign in / Sign up
               </button>
             </SignInButton>
           </>
