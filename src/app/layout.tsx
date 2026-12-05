@@ -11,6 +11,7 @@ import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
 import "./globals.css";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Snowfall } from "@/components/Snowfall";
@@ -44,6 +45,7 @@ export default function RootLayout({
         <SiteHeader />
         <div id="content">{children}</div>
         <SiteFooter />
+        <BackgroundMusic />
       </body>
     </html>
   );
