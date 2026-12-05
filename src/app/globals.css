@@ -295,29 +295,13 @@ main {
 .btn-google {
   display: flex;
   width: auto;
-  margin: 0;
+  margin: 24px auto 6px;
   padding: 0.55rem 1.1rem;
   border-radius: 8px;
   font-size: 0.84rem;
   background: #fffdf8;
   border-color: var(--line-strong);
   color: var(--ink);
-}
-
-.auth-clerk {
-  width: 100%;
-  margin-top: 22px;
-}
-
-.auth-clerk__card {
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-
-.auth-clerk__header {
-  display: none;
 }
 
 .btn-google:hover {
