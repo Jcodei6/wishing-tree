@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Countdown } from "@/components/Countdown";
 import { SparkIcon } from "@/components/Icons";
 import { ShareButton } from "@/components/ShareButton";
+import { StoryShareButton } from "@/components/StoryShareButton";
 import { TreeScene } from "@/components/TreeScene";
 import { formatLongDate } from "@/lib/format";
 import { isTreeRevealed } from "@/lib/seal";
@@ -119,6 +120,11 @@ export default async function TreePage({
 
       <div className="tree-share">
         <ShareButton url={shareUrl} />
+        <StoryShareButton
+          url={shareUrl}
+          title={tree.title}
+          slug={tree.slug}
+        />
       </div>
     </main>
   );

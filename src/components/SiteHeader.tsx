@@ -5,6 +5,7 @@ import { firstName } from "@/lib/format";
 import { clerkEnabled, getSessionUser } from "@/lib/session";
 import { HeaderSignInLink } from "./HeaderSignInLink";
 import { TreeGlyph } from "./Icons";
+import { NavMenu } from "./NavMenu";
 
 export async function SiteHeader() {
   const user = await getSessionUser();
@@ -17,7 +18,7 @@ export async function SiteHeader() {
           <span className="brand__name">Wishing Tree</span>
         </Link>
 
-        <nav className="site-nav" aria-label="Main">
+        <NavMenu>
           <Link className="nav-link nav-link--optional" href="/#how">
             How it works
           </Link>
@@ -45,7 +46,7 @@ export async function SiteHeader() {
           ) : (
             <HeaderSignInLink />
           )}
-        </nav>
+        </NavMenu>
       </div>
     </header>
   );

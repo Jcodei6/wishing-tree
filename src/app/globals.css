@@ -160,6 +160,7 @@ main {
 }
 
 .site-header__inner {
+  position: relative;
   width: min(100% - 48px, var(--maxw));
   margin-inline: auto;
   padding: 22px 0;
@@ -230,6 +231,10 @@ main {
 
 .inline-form {
   display: inline;
+}
+
+.nav-burger {
+  display: none;
 }
 
 /* ---------- Buttons ---------- */
@@ -1369,8 +1374,28 @@ button.ornament[aria-pressed="true"] {
 
 .tree-share {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   margin-top: 26px;
+}
+
+.story-share {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: min(100%, 430px);
+}
+
+.story-share__btn {
+  font-size: 0.82rem;
+  padding: 0.6rem 1.2rem;
+}
+
+.story-share__btn .btn__icon {
+  width: 16px;
+  height: 16px;
 }
 
 .share {
@@ -1723,13 +1748,71 @@ button.ornament[aria-pressed="true"] {
 }
 
 @media (max-width: 760px) {
-  .site-nav {
-    gap: 14px;
+  .nav-burger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    cursor: pointer;
   }
 
-  .nav-link--optional,
-  .nav-user {
+  .nav-burger__bar {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pine-deep);
+  }
+
+  .site-nav {
     display: none;
+  }
+
+  .site-nav--open {
+    display: flex;
+    position: absolute;
+    top: calc(100% - 6px);
+    right: 0;
+    z-index: 30;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 200px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .site-nav--open .nav-link--optional,
+  .site-nav--open .nav-user {
+    display: block;
+  }
+
+  /* Inside the burger menu the sign-in link reads like any other nav item. */
+  .site-nav--open .btn {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.65;
+    text-transform: uppercase;
+  }
+
+  .site-nav--open .btn:hover {
+    background: none;
+    color: var(--red);
   }
 }
 
@@ -1748,7 +1831,8 @@ button.ornament[aria-pressed="true"] {
     gap: 10px;
   }
 
-  .nav-link {
+  .nav-link,
+  .site-nav--open .btn {
     font-size: 0.7rem;
     letter-spacing: 0.1em;
   }
