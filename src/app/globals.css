@@ -1941,6 +1941,21 @@ button.ornament[aria-pressed="true"] {
     height: 2px;
     border-radius: 2px;
     background: var(--pine-deep);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-burger[aria-expanded="true"] .nav-burger__bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
   }
 
   .site-nav {

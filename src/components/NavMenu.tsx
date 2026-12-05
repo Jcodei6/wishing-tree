@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Collapsible navigation for narrow screens, toggled by a burger button. */
 export function NavMenu({
@@ -12,12 +12,45 @@ export function NavMenu({
   signedIn: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const minimal = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   // The landing page already explains itself, so its header keeps only account
   // controls (and no burger when there are none).
   const quiet = pathname === "/" || minimal;
   const empty = quiet && !signedIn && !minimal;
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const closeOnOutside = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        navRef.current?.contains(target) ||
+        burgerRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
 
   if (empty) {
     return null;
@@ -27,6 +60,7 @@ export function NavMenu({
     <>
       {minimal ? null : (
         <button
+          ref={burgerRef}
           type="button"
           className="nav-burger"
           aria-expanded={open}
@@ -41,6 +75,7 @@ export function NavMenu({
       )}
 
       <nav
+        ref={navRef}
         id="site-nav"
         className={`site-nav${open ? " site-nav--open" : ""}${
           minimal ? " site-nav--minimal" : ""
