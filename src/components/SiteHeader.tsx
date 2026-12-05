@@ -27,7 +27,7 @@ export async function SiteHeader() {
 
           {user ? (
             <>
-              <Link className="nav-link" href="/dashboard">
+              <Link className="nav-link nav-link--grove" href="/dashboard">
                 Your grove
               </Link>
               <span className="nav-user">Hi, {firstName(user.name)}</span>

@@ -359,6 +359,13 @@ main {
   display: none;
 }
 
+/* On the dashboard the header only keeps account controls. */
+.site-nav--minimal .nav-link--optional,
+.site-nav--minimal .nav-link--grove,
+.site-nav--minimal .btn {
+  display: none;
+}
+
 /* ---------- Buttons ---------- */
 
 .btn {
@@ -1894,6 +1901,11 @@ button.ornament[aria-pressed="true"] {
 
   .site-nav {
     display: none;
+  }
+
+  .site-nav.site-nav--minimal {
+    display: flex;
+    gap: 14px;
   }
 
   .site-nav--open {
