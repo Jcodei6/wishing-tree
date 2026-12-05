@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
-import { SignInButton } from "@clerk/nextjs";
-import { GoogleIcon } from "@/components/Icons";
+import { SignIn } from "@clerk/nextjs";
 import { signInAsGuest } from "@/lib/auth-actions";
 import {
   clerkEnabled,
@@ -37,18 +36,26 @@ export default async function LoginPage({
         ) : null}
 
         {clerkEnabled ? (
-          <>
-            <SignInButton
-              mode="modal"
-              fallbackRedirectUrl="/dashboard"
-              withSignUp
-            >
-              <button className="btn btn-google" type="button">
-                <GoogleIcon className="btn__icon" />
-                Continue with Google
-              </button>
-            </SignInButton>
-          </>
+          <SignIn
+            routing="hash"
+            fallbackRedirectUrl="/dashboard"
+            appearance={{
+              variables: {
+                colorPrimary: "#a3232b",
+                colorForeground: "#24301f",
+                colorMutedForeground: "#5b6555",
+                colorBackground: "transparent",
+                borderRadius: "8px",
+                fontFamily: "Inter, system-ui, sans-serif",
+              },
+              elements: {
+                rootBox: "auth-clerk",
+                card: "auth-clerk__card",
+                header: "auth-clerk__header",
+                socialButtonsBlockButton: "btn btn-google",
+              },
+            }}
+          />
         ) : guestLoginEnabled ? (
           <>
             <form action={signInAsGuest} className="auth-form">
