@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SignInButton } from "@clerk/nextjs";
 import { signInAsGuest } from "@/lib/auth-actions";
@@ -78,6 +79,14 @@ export default async function LoginPage({
         <p className="auth-hint">
           Friends you invite don’t need an account to hang a wish.
         </p>
+
+        <nav className="auth-links" aria-label="More">
+          <Link href="/">Back to home</Link>
+          <span className="auth-links__dot" aria-hidden="true">
+            ·
+          </span>
+          <Link href="/#how">How it works</Link>
+        </nav>
       </div>
     </main>
   );

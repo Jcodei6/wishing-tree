@@ -16,9 +16,9 @@ export function NavMenu({
   const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const minimal = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-  // The landing page already explains itself, so its header keeps only account
-  // controls (and no burger when there are none).
-  const quiet = pathname === "/" || minimal;
+  // Pages that already carry their own links keep the header to account
+  // controls only (and no burger when there are none).
+  const quiet = pathname === "/" || pathname === "/login" || minimal;
   const empty = quiet && !signedIn && !minimal;
 
   useEffect(() => {
