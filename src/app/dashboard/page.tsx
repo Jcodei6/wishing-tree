@@ -1,25 +1,25 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { auth } from "@/auth";
 import { formatShortDate, firstName } from "@/lib/format";
 import { isTreeRevealed } from "@/lib/seal";
+import { getSessionUser } from "@/lib/session";
 import { store } from "@/lib/store";
 import { createTreeAction } from "./actions";
 
 export const metadata = { title: "Your grove" };
 
 export default async function DashboardPage() {
-  const session = await auth();
+  const user = await getSessionUser();
 
-  if (!session?.user?.id) {
+  if (!user) {
     redirect("/login");
   }
 
-  const trees = await store.getTreesByOwner(session.user.id);
+  const trees = await store.getTreesByOwner(user.id);
   const ornaments = await Promise.all(
     trees.map((tree) => store.getOrnaments(tree.id)),
   );
-  const name = firstName(session.user.name ?? "friend");
+  const name = firstName(user.name);
 
   return (
     <main className="page dash">

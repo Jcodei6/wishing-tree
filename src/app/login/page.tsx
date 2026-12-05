@@ -1,7 +1,12 @@
 import { redirect } from "next/navigation";
-import { auth, googleAuthEnabled } from "@/auth";
+import { SignInButton } from "@clerk/nextjs";
 import { GoogleIcon, TreeGlyph } from "@/components/Icons";
-import { signInAsGuest, signInWithGoogle } from "@/lib/auth-actions";
+import { signInAsGuest } from "@/lib/auth-actions";
+import {
+  clerkEnabled,
+  getSessionUser,
+  guestLoginEnabled,
+} from "@/lib/session";
 
 export const metadata = { title: "Sign in" };
 
@@ -10,8 +15,9 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const session = await auth();
-  if (session?.user) {
+  const user = await getSessionUser();
+
+  if (user) {
     redirect("/dashboard");
   }
 
@@ -31,42 +37,49 @@ export default async function LoginPage({
           </p>
         ) : null}
 
-        {googleAuthEnabled ? (
+        {clerkEnabled ? (
           <>
-            <form action={signInWithGoogle} className="auth-google">
-              <button className="btn btn-google" type="submit">
+            <SignInButton
+              mode="modal"
+              fallbackRedirectUrl="/dashboard"
+              withSignUp
+            >
+              <button className="btn btn-google" type="button">
                 <GoogleIcon className="btn__icon" />
                 Continue with Google
               </button>
-            </form>
-            <div className="auth-divider">
-              <span>or</span>
-            </div>
+            </SignInButton>
+            <p className="auth-hint">
+              Google and email sign-in are handled securely by Clerk.
+            </p>
           </>
-        ) : null}
-
-        <form action={signInAsGuest} className="auth-form">
-          <div className="field">
-            <label htmlFor="guest-name">What should we call you?</label>
-            <input
-              id="guest-name"
-              name="name"
-              required
-              maxLength={40}
-              autoComplete="name"
-            />
-          </div>
-          <button className="btn btn-ghost" type="submit">
-            {googleAuthEnabled ? "Continue as a guest" : "Continue"}
-          </button>
-        </form>
-
-        {!googleAuthEnabled && process.env.NODE_ENV === "development" ? (
-          <p className="auth-hint">
-            Google sign-in appears here automatically once
-            AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET are set.
+        ) : guestLoginEnabled ? (
+          <>
+            <form action={signInAsGuest} className="auth-form">
+              <div className="field">
+                <label htmlFor="guest-name">What should we call you?</label>
+                <input
+                  id="guest-name"
+                  name="name"
+                  required
+                  maxLength={40}
+                  autoComplete="name"
+                />
+              </div>
+              <button className="btn btn-ghost" type="submit">
+                Continue
+              </button>
+            </form>
+            <p className="auth-hint">
+              Local guest sign-in is active because Clerk keys are not set yet.
+              Add them to .env.local to use Google sign-in.
+            </p>
+          </>
+        ) : (
+          <p className="auth-error" role="alert">
+            Sign-in is not configured. Add the Clerk keys to this deployment.
           </p>
-        ) : null}
+        )}
 
         <p className="auth-hint">
           Friends you invite don’t need an account to hang a wish.

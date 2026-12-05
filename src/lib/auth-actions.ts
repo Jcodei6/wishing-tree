@@ -1,13 +1,26 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { signIn, signOut } from "@/auth";
+import {
+  GUEST_COOKIE,
+  guestIdentity,
+  guestLoginEnabled,
+} from "./session";
 
-export async function signInWithGoogle(): Promise<void> {
-  await signIn("google", { redirectTo: "/dashboard" });
-}
+const COOKIE_OPTIONS = {
+  httpOnly: true,
+  sameSite: "lax" as const,
+  path: "/",
+  maxAge: 60 * 60 * 24 * 30,
+  secure: process.env.NODE_ENV === "production",
+};
 
 export async function signInAsGuest(formData: FormData): Promise<void> {
+  if (!guestLoginEnabled) {
+    redirect("/login");
+  }
+
   const name =
     typeof formData.get("name") === "string"
       ? String(formData.get("name")).trim().slice(0, 40)
@@ -17,9 +30,20 @@ export async function signInAsGuest(formData: FormData): Promise<void> {
     redirect("/login?error=name");
   }
 
-  await signIn("guest", { name, redirectTo: "/dashboard" });
+  const identity = guestIdentity(name);
+  const cookieStore = await cookies();
+
+  cookieStore.set(
+    GUEST_COOKIE,
+    encodeURIComponent(identity.name),
+    COOKIE_OPTIONS,
+  );
+
+  redirect("/dashboard");
 }
 
 export async function signOutAction(): Promise<void> {
-  await signOut({ redirectTo: "/" });
+  const cookieStore = await cookies();
+  cookieStore.delete(GUEST_COOKIE);
+  redirect("/");
 }

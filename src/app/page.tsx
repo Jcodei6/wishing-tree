@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { auth } from "@/auth";
+import { getSessionUser } from "@/lib/session";
 import {
   GiftIcon,
   LinkIcon,
@@ -8,8 +8,8 @@ import {
 } from "@/components/Icons";
 
 export default async function HomePage() {
-  const session = await auth();
-  const ctaHref = session?.user ? "/dashboard" : "/login";
+  const user = await getSessionUser();
+  const ctaHref = user ? "/dashboard" : "/login";
 
   return (
     <main>
@@ -116,7 +116,7 @@ export default async function HomePage() {
           Plant a tree in a minute and share a little warmth this December.
         </p>
         <Link className="btn btn-primary" href={ctaHref}>
-          {session?.user ? "Go to your grove" : "Plant your tree"}
+          {user ? "Go to your grove" : "Plant your tree"}
         </Link>
       </section>
     </main>

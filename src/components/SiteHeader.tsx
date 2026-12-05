@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { auth } from "@/auth";
+import { SignOutButton } from "@clerk/nextjs";
 import { signOutAction } from "@/lib/auth-actions";
 import { firstName } from "@/lib/format";
+import { clerkEnabled, getSessionUser } from "@/lib/session";
 import { TreeGlyph } from "./Icons";
 
 export async function SiteHeader() {
-  const session = await auth();
-  const user = session?.user;
+  const user = await getSessionUser();
 
   return (
     <header className="site-header">
@@ -26,14 +26,20 @@ export async function SiteHeader() {
               <Link className="nav-link" href="/dashboard">
                 Your grove
               </Link>
-              <span className="nav-user">
-                Hi, {firstName(user.name ?? "friend")}
-              </span>
-              <form action={signOutAction} className="inline-form">
-                <button className="nav-link nav-button" type="submit">
-                  Sign out
-                </button>
-              </form>
+              <span className="nav-user">Hi, {firstName(user.name)}</span>
+              {clerkEnabled ? (
+                <SignOutButton redirectUrl="/">
+                  <button className="nav-link nav-button" type="button">
+                    Sign out
+                  </button>
+                </SignOutButton>
+              ) : (
+                <form action={signOutAction} className="inline-form">
+                  <button className="nav-link nav-button" type="submit">
+                    Sign out
+                  </button>
+                </form>
+              )}
             </>
           ) : (
             <Link className="btn btn-small btn-primary" href="/login">

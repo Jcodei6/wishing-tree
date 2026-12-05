@@ -2,20 +2,20 @@
 
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
-import { auth } from "@/auth";
 import { firstName } from "@/lib/format";
 import { nextRevealDate } from "@/lib/seal";
+import { getSessionUser } from "@/lib/session";
 import { makeSlug } from "@/lib/slugs";
 import { store } from "@/lib/store";
 
 export async function createTreeAction(formData: FormData): Promise<void> {
-  const session = await auth();
+  const user = await getSessionUser();
 
-  if (!session?.user?.id) {
+  if (!user) {
     redirect("/login");
   }
 
-  const ownerName = session.user.name ?? "A friend";
+  const ownerName = user.name;
   const rawTitle =
     typeof formData.get("title") === "string"
       ? String(formData.get("title")).trim()
@@ -43,9 +43,9 @@ export async function createTreeAction(formData: FormData): Promise<void> {
     id: randomUUID(),
     slug,
     title,
-    ownerId: session.user.id,
+    ownerId: user.id,
     ownerName,
-    ownerEmail: session.user.email ?? null,
+    ownerEmail: user.email,
     revealAt: nextRevealDate().toISOString(),
     createdAt: new Date().toISOString(),
   });

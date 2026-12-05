@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
 import "@fontsource/playfair-display/latin-600.css";
 import "@fontsource/playfair-display/latin-700.css";
 import "@fontsource/playfair-display/latin-700-italic.css";
@@ -12,6 +13,7 @@ import "@fontsource/inter/latin-700.css";
 import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { clerkEnabled } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: {
@@ -31,7 +33,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
+  const page = (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#content">
@@ -43,4 +45,6 @@ export default function RootLayout({
       </body>
     </html>
   );
+
+  return clerkEnabled ? <ClerkProvider>{page}</ClerkProvider> : page;
 }
