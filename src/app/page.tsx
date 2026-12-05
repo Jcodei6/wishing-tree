@@ -1,69 +1,124 @@
 import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import { auth } from "@/auth";
+import {
+  GiftIcon,
+  LinkIcon,
+  TreeGlyph,
+} from "@/components/Icons";
 
-export default function Home() {
+export default async function HomePage() {
+  const session = await auth();
+  const ctaHref = session?.user ? "/dashboard" : "/login";
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
+    <main>
+      <section className="hero page">
+        <div className="hero-copy">
+          <p className="eyebrow">A Christmas keepsake</p>
           <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
+            Plant a tree.
+            <br />
+            Fill it with <em>wishes</em>.
           </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="lede">
+            Invite the people you love to hang a sealed wish on your tree. On
+            Christmas morning, open them together.
+          </p>
+          <div className="actions">
+            <Link className="btn btn-primary" href={ctaHref}>
+              Plant your tree
+            </Link>
+            <a className="btn btn-ghost" href="#how">
+              See how it works
+            </a>
+          </div>
+          <p className="fineprint">
+            Free to use · No app to install · One link to share
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-art">
+          <span className="hero-spark hero-spark--one" aria-hidden="true">
+            ✦
+          </span>
+          <span className="hero-spark hero-spark--two" aria-hidden="true">
+            ✦
+          </span>
+          <span className="hero-spark hero-spark--three" aria-hidden="true">
+            ✦
+          </span>
+          <Image
+            src="/christmas-tree.png"
+            alt=""
+            width={360}
+            height={360}
+            priority
+            className="hero-tree"
+          />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="how" className="how page" aria-labelledby="how-title">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">How it works</p>
+            <h2 id="how-title">Three little steps</h2>
+          </div>
+          <p className="section-head__note">
+            A minute to plant. A whole December of warmth.
+          </p>
+        </div>
+
+        <ol className="steps">
+          <li className="step">
+            <span className="step__icon" aria-hidden="true">
+              <TreeGlyph />
+            </span>
+            <span className="step__num">One</span>
+            <h3>Plant your tree</h3>
+            <p>
+              Sign in with Google or a guest name, then give your tree a name.
+              It is ready in seconds.
+            </p>
+          </li>
+          <li className="step">
+            <span className="step__icon" aria-hidden="true">
+              <LinkIcon />
+            </span>
+            <span className="step__num">Two</span>
+            <h3>Share one link</h3>
+            <p>
+              Send it to family and friends. They hang an ornament and a wish —
+              no account needed.
+            </p>
+          </li>
+          <li className="step">
+            <span className="step__icon" aria-hidden="true">
+              <GiftIcon />
+            </span>
+            <span className="step__num">Three</span>
+            <h3>Open them together</h3>
+            <p>
+              Every wish stays sealed until Christmas morning. Then the whole
+              tree opens at once.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section className="closing page">
+        <p className="eyebrow">Start a tradition</p>
+        <h2>
+          Somewhere on this tree is a wish <em>just for you</em>.
+        </h2>
+        <p>
+          Plant a tree in a minute and share a little warmth this December.
+        </p>
+        <Link className="btn btn-primary" href={ctaHref}>
+          {session?.user ? "Go to your grove" : "Plant your tree"}
+        </Link>
+      </section>
+    </main>
   );
 }
