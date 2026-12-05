@@ -157,7 +157,8 @@ main {
 
 .site-header {
   position: relative;
-  z-index: 1;
+  /* Above the page content so the open mobile menu is never covered. */
+  z-index: 20;
   flex: 0 0 auto;
 }
 
