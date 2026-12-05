@@ -20,7 +20,7 @@ export async function SiteHeader() {
           <span className="brand__name">Wishing Tree</span>
         </Link>
 
-        <NavMenu>
+        <NavMenu signedIn={Boolean(user)}>
           <Link className="nav-link nav-link--optional" href="/#how">
             How it works
           </Link>

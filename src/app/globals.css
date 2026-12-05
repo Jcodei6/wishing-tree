@@ -359,7 +359,9 @@ main {
   display: none;
 }
 
-/* On the dashboard the header only keeps account controls. */
+/* On the landing page and dashboard the header only keeps account controls. */
+.site-nav--quiet .nav-link--optional,
+.site-nav--quiet .btn,
 .site-nav--minimal .nav-link--optional,
 .site-nav--minimal .nav-link--grove,
 .site-nav--minimal .btn {
