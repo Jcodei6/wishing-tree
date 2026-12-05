@@ -16,7 +16,12 @@ import type {
  * Run db/schema.sql once in the Neon SQL Editor to create the tables.
  */
 
-const connectionString = process.env.DATABASE_URL ?? "";
+/** DATABASE_URL is preferred; the Vercel Neon integration also sets POSTGRES_URL. */
+const connectionString =
+  process.env.DATABASE_URL ??
+  process.env.POSTGRES_URL ??
+  process.env.NEON_DATABASE_URL ??
+  "";
 
 export const isNeonStoreConfigured = Boolean(connectionString);
 
