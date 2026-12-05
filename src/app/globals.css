@@ -293,7 +293,11 @@ main {
 }
 
 .btn-google {
-  width: 100%;
+  width: auto;
+  margin: 24px 0 6px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
   background: #fffdf8;
   border-color: var(--line-strong);
   color: var(--ink);
@@ -597,18 +601,13 @@ main {
   padding: 40px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 6px;
   box-shadow: var(--shadow);
-}
-
-.auth-card__mark {
-  width: 34px;
-  height: 34px;
-  color: var(--red);
 }
 
 .auth-card .eyebrow {
   margin-top: 18px;
+  justify-content: center;
 }
 
 .auth-card .eyebrow::after {

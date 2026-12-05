@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { SignInButton } from "@clerk/nextjs";
-import { GoogleIcon, TreeGlyph } from "@/components/Icons";
+import { GoogleIcon } from "@/components/Icons";
 import { signInAsGuest } from "@/lib/auth-actions";
 import {
   clerkEnabled,
@@ -26,7 +26,6 @@ export default async function LoginPage({
   return (
     <main className="auth page">
       <div className="auth-card">
-        <TreeGlyph className="auth-card__mark" />
         <p className="eyebrow">Welcome in</p>
         <h1>Let’s plant something.</h1>
         <p>Sign in to create your tree and gather wishes.</p>
@@ -49,9 +48,6 @@ export default async function LoginPage({
                 Continue with Google
               </button>
             </SignInButton>
-            <p className="auth-hint">
-              Google and email sign-in are handled securely by Clerk.
-            </p>
           </>
         ) : guestLoginEnabled ? (
           <>

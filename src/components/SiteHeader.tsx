@@ -3,6 +3,7 @@ import { SignOutButton } from "@clerk/nextjs";
 import { signOutAction } from "@/lib/auth-actions";
 import { firstName } from "@/lib/format";
 import { clerkEnabled, getSessionUser } from "@/lib/session";
+import { HeaderSignInLink } from "./HeaderSignInLink";
 import { TreeGlyph } from "./Icons";
 
 export async function SiteHeader() {
@@ -42,9 +43,7 @@ export async function SiteHeader() {
               )}
             </>
           ) : (
-            <Link className="btn btn-small btn-primary" href="/login">
-              Sign in
-            </Link>
+            <HeaderSignInLink />
           )}
         </nav>
       </div>
