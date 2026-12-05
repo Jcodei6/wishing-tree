@@ -208,8 +208,8 @@ main {
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
@@ -1232,6 +1232,7 @@ main {
 }
 
 .tree-title {
+  overflow-wrap: anywhere;
   margin: 16px auto 12px;
   max-width: 20ch;
   font-size: clamp(2.5rem, 5.5vw, 3.9rem);
@@ -1648,6 +1649,7 @@ button.ornament[aria-pressed="true"] {
 .wish-dialog {
   width: min(100% - 32px, 440px);
   max-height: min(88vh, 680px);
+  max-height: min(88dvh, 680px);
   margin: auto;
   padding: 0;
   border: 0;
@@ -1688,7 +1690,9 @@ button.ornament[aria-pressed="true"] {
 
 .wish-dialog__card {
   position: relative;
+  overflow-wrap: anywhere;
   max-height: min(88vh, 680px);
+  max-height: min(88dvh, 680px);
   overflow-y: auto;
   padding: 32px;
   background: var(--card);
@@ -1997,6 +2001,11 @@ button.ornament[aria-pressed="true"] {
     width: min(100% - 36px, var(--maxw));
   }
 
+  /* Keep the fixed music button from covering the footer text. */
+  .site-footer__inner {
+    padding-bottom: 74px;
+  }
+
   .brand__name {
     font-size: 1.45rem;
   }
@@ -2108,6 +2117,17 @@ button.ornament[aria-pressed="true"] {
   .wish-dialog__card {
     padding: 24px 22px;
     border-radius: 18px;
+  }
+
+  .wish-dialog__close {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* 16px inputs stop iOS Safari from zooming the page on focus. */
+  .field input,
+  .field textarea {
+    font-size: 1rem;
   }
 
   .wish-dialog__title {

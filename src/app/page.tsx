@@ -115,9 +115,6 @@ export default async function HomePage() {
         <p>
           Plant a tree in a minute and share a little warmth this December.
         </p>
-        <Link className="btn btn-primary" href={ctaHref}>
-          {user ? "Go to your grove" : "Plant your tree"}
-        </Link>
       </section>
     </main>
   );
