@@ -18,12 +18,14 @@ export function TreeScene({
   revealed,
   revealLabel,
   lightTaken,
+  isOwner,
 }: {
   slug: string;
   ornaments: SceneOrnament[];
   revealed: boolean;
   revealLabel: string;
   lightTaken: boolean;
+  isOwner: boolean;
 }) {
   const [dialogMode, setDialogMode] = useState<"closed" | "add" | "read">(
     "closed",
@@ -46,7 +48,9 @@ export function TreeScene({
           type="button"
           className="tree-trigger"
           onClick={() => setDialogMode("add")}
-          aria-label="Hang a wish on this tree"
+          aria-label={
+            isOwner ? "View your tree" : "Hang a wish on this tree"
+          }
           aria-haspopup="dialog"
         >
           <Image
@@ -102,9 +106,13 @@ export function TreeScene({
 
       <p className="tree-hint">
         <SparkIcon className="tree-hint__icon" />
-        {revealed
-          ? "Tap an ornament to read a wish, or the tree to add your own."
-          : "Tap the tree to hang your wish."}
+        {isOwner
+          ? revealed
+            ? "This is your tree. Tap an ornament to read a wish."
+            : "This is your tree. Share its link so friends can hang their wishes."
+          : revealed
+            ? "Tap an ornament to read a wish, or the tree to add your own."
+            : "Tap the tree to hang your wish."}
       </p>
 
       {!revealed ? (
@@ -131,6 +139,7 @@ export function TreeScene({
         slug={slug}
         revealed={revealed}
         lightTaken={lightTaken}
+        isOwner={isOwner}
         wish={dialogMode === "read" ? selected : null}
       />
     </div>

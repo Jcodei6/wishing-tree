@@ -7,6 +7,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { TreeScene } from "@/components/TreeScene";
 import { formatLongDate } from "@/lib/format";
 import { isTreeRevealed } from "@/lib/seal";
+import { getSessionUser } from "@/lib/session";
 import { store } from "@/lib/store";
 
 export async function generateMetadata({
@@ -42,6 +43,8 @@ export default async function TreePage({
   }
 
   const ornaments = await store.getOrnaments(tree.id);
+  const user = await getSessionUser();
+  const isOwner = Boolean(user && user.id === tree.ownerId);
   const revealed = isTreeRevealed(tree.revealAt);
   const revealLabel = formatLongDate(tree.revealAt);
   const lightTaken = ornaments.some(
@@ -111,6 +114,7 @@ export default async function TreePage({
         revealed={revealed}
         revealLabel={revealLabel}
         lightTaken={lightTaken}
+        isOwner={isOwner}
       />
 
       <div className="tree-share">

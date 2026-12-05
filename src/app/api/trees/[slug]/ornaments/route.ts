@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/session";
 import { store } from "@/lib/store";
 import {
   LightAlreadyTakenError,
@@ -28,6 +29,18 @@ export async function POST(
       return NextResponse.json(
         { error: "We couldn't find this tree." },
         { status: 404 },
+      );
+    }
+
+    // The owner can read their tree, but not hang a wish on it.
+    const user = await getSessionUser();
+    if (user && user.id === tree.ownerId) {
+      return NextResponse.json(
+        {
+          error:
+            "This is your tree. Share its link so friends and family can hang their wishes.",
+        },
+        { status: 403 },
       );
     }
 

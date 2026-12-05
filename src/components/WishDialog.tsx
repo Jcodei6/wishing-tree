@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   useEffect,
@@ -12,7 +13,7 @@ import {
   ORNAMENT_COLORS,
   type OrnamentColor,
 } from "@/lib/store/types";
-import { CheckIcon, CloseIcon } from "./Icons";
+import { CheckIcon, CloseIcon, TreeGlyph } from "./Icons";
 
 const COLOR_LABELS: Record<OrnamentColor, string> = {
   red: "Cranberry",
@@ -35,6 +36,7 @@ export function WishDialog({
   slug,
   revealed,
   lightTaken,
+  isOwner,
   wish,
 }: {
   open: boolean;
@@ -42,6 +44,7 @@ export function WishDialog({
   slug: string;
   revealed: boolean;
   lightTaken: boolean;
+  isOwner: boolean;
   wish: DialogWish | null;
 }) {
   const router = useRouter();
@@ -69,7 +72,7 @@ export function WishDialog({
   }, [open]);
 
   useEffect(() => {
-    if (!open || wish) {
+    if (!open || wish || isOwner) {
       return;
     }
 
@@ -80,7 +83,7 @@ export function WishDialog({
     }, 80);
 
     return () => window.clearTimeout(timer);
-  }, [open, wish]);
+  }, [open, wish, isOwner]);
 
   function resetForm() {
     setName("");
@@ -207,9 +210,42 @@ export function WishDialog({
                 ? `Thank you, ${sentTo}. It looks lovely among the branches.`
                 : `Thank you, ${sentTo}. It will stay safely hidden until Christmas morning.`}
             </p>
-            <button type="button" className="btn btn-primary" onClick={onClose}>
-              Done
-            </button>
+            <div className="wish-sent__actions">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onClose}
+              >
+                Done
+              </button>
+              <Link className="btn btn-ghost" href="/login">
+                Plant your own tree
+              </Link>
+            </div>
+          </div>
+        ) : isOwner ? (
+          <div className="wish-sent">
+            <span className="wish-sent__icon" aria-hidden="true">
+              <TreeGlyph />
+            </span>
+            <h2>This is your tree</h2>
+            <p>
+              Share its link with the people you love so they can hang their
+              wishes. You can’t hang a wish on your own tree — but you can plant
+              another one.
+            </p>
+            <div className="wish-sent__actions">
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onClose}
+              >
+                Close
+              </button>
+              <Link className="btn btn-ghost" href="/dashboard">
+                Your grove
+              </Link>
+            </div>
           </div>
         ) : (
           <form className="wish-form" onSubmit={handleSubmit}>

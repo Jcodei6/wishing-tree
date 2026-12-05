@@ -150,3 +150,7 @@ db/schema.sql
 Easy next steps: email reminders before Christmas, ornament colours/themes,
 image messages, tree deletion, and a proper rate limiter (e.g. Upstash) if the
 site is public and busy.
+
+---
+
+Built and developed by **Harvy Jay S.W (Eugene)**.

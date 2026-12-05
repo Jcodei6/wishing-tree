@@ -577,6 +577,11 @@ main {
   color: var(--red);
 }
 
+.site-footer__credit {
+  color: var(--pine-deep);
+  font-weight: 500;
+}
+
 /* ---------- Auth ---------- */
 
 .auth {
@@ -1620,8 +1625,15 @@ button.ornament[aria-pressed="true"] {
   line-height: 1.6;
 }
 
-.wish-sent .btn {
+.wish-sent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 22px;
+}
+
+.wish-sent__actions .btn {
+  margin-top: 0;
 }
 
 /* ---------- 404 ---------- */
